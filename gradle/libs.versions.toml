@@ -11,7 +11,47 @@ composeBom = "2024.09.00"
 appcompat = "1.6.1"
 material = "1.10.0"
 
+
+# 核心库版本
+retrofit = "2.11.0"
+okhttp = "4.12.0"
+kotlinxSerialization = "1.7.3"
+kotlinxCoroutines = "1.9.0"
+
+# 依赖注入
+hilt = "2.52" # Hilt 版本
+hiltCompiler = "1.2.0" # 如果使用 hilt-compiler (通常不需要单独配，hilt-android 自带)
+
+
 [libraries]
+# --- 网络相关 (对应图片内容) ---
+# Retrofit 核心
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+
+# Retrofit 的 Kotlinx Serialization 转换器
+# 注意：官方仓库是 com.jakewharton.retrofit，不是 squareup
+retrofit-kotlinx-serialization = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version = "1.0.0" }
+
+# OkHttp 核心
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+
+# OkHttp 日志拦截器
+okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+
+# Kotlinx Serialization JSON 库
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# --- 协程 ---
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+
+
+# --- 依赖注入 (Hilt) ---
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+# 如果是 Compose 项目，可能还需要
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version = "1.2.0" }
+
+
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -33,4 +73,13 @@ material = { group = "com.google.android.material", name = "material", version.r
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+# Kotlin 序列化插件 (用于 @Serializable 注解处理)
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+# KSP 插件 (Kotlin Symbol Processing，比 kapt 更快)
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+# Hilt 插件
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
 
