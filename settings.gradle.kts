@@ -25,4 +25,12 @@ dependencyResolutionManagement {
 rootProject.name = "Mengmengda"
 include(":app")
 include(":core:common")
+include(":core:ui")
 include(":core:network")
+include(":core:model")
+include(":core:domain")
+include(":core:data")
+include(":feature:auth")
+include(":feature:home")
+include(":feature:profile")
+include(":feature:settings")

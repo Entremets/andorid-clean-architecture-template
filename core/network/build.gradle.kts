@@ -1,9 +1,15 @@
 plugins {
     alias(libs.plugins.android.library)
+
+
+    // 启用序列化插件，这样才能使用 @Serializable 注解
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp) // 启用 KSP 用于 Hilt
+    alias(libs.plugins.hilt)
 }
 
 android {
-    namespace = "com.example.mengmengdata.core.network"
+    namespace = "com.example.mengmengda.core.network"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -35,7 +41,6 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -56,5 +61,6 @@ dependencies {
 
     // 依赖注入 (Hilt)
     implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
 }
